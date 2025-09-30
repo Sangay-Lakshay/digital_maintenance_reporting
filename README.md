@@ -52,7 +52,12 @@ php artisan db:seed
 ```
 If this is successfully run, test user will be created which you can refer in `database\seeders\UsersTableSeeder.php` file, all the passwords are `password`. You can login with these users.
 
-6. After all these are done, you can start the servers for backend and frontend.<br>
+6. Run the following for the file link:
+```
+php artisan storage:link
+```
+
+7. After all these are done, you can start the servers for backend and frontend.<br>
 For backend:
 ```
 php artisan serve
