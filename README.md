@@ -1,66 +1,64 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Digital Maintenance Reporting 
+Web application for reporting maintenance problems, made with Laravel and MongoDB.
+ 
+## Prerequisites
+To use this application you must install Xampp, I used Xampp for this project and the configuration are based on Xampp and Windows OS. For MongoDB I used cloud MongoDB Atlas but you can also install it locally(for that your on your own).
+1. Install Xampp from [here](https://www.apachefriends.org/download.html)
+2. Instal Composer from [here](https://getcomposer.org/doc/00-intro.md)
+3. For using MongoDB with Laravel you need to install driver for MongoDB in PHP (FOR Windows OS) download the package from this [site](https://github.com/mongodb/mongo-php-driver/releases).<br>
+  i. You have to download the same version as PHP, for this project we are using 8.2 so the latest package with the same vresion is `php_mongodb-2.1.1-8.2-ts-vs16-x86_64.zip`.<br>
+  ii. And make sure the architecture is the same as your systems, 16 or 64, the one given above is for 64.
+4. Then after extracting the zip folder, you have to copy one file named `php_mongodb-2.1.1-8.2-nts-vs16-x86_64.dll`, there may be two so you copy the the file with file type `Application extention`.
+5. That file will be pasted in the php/ext folder, if yo uinstalled Xampp then the path would be `C:\xampp\php\ext`, there will be many dll files here and we will add a new one.
+6. Then rename the file as `php_mongodb.dll`.
+7. You then have to open the `C:\xampp\php\php.ini` file here you have to add to the extensions the following line:
+```
+extension=php_mongodb.dll
+```
+Tip: Search for extensions and add below.<br>
+8. Then if you want to use MongoDB Atlas like me then make an account [here](https://account.mongodb.com/account/login).
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+9. Follow their steps to make a free cluster (name it whatever you want just make sure the name matches in the project .env) and save the `connection string` we need that.
 
-## About Laravel
+Now you can clone the project.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Setup Project
+1. Clone the repo:
+```
+git clone git@github.com:Sangay-Lakshay/digital_maintenance_reporting.git
+```
+2. Do the initial install
+```
+npm i
+```
+3. Install the mongodb package using composer
+```
+composer require laravel/installer
+```
+If this doesnot work then you may have installed the wrong driver from step 3 in Prerequisites, go back and do 3-7 again with the correct file.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+4. Then in the project root you will find a file named `.env` if its not there create a new one then delete all the database env and paste the following:
+```
+MONGODB_URI="connection_string_paste_here"
+MONGODB_DATABASE="name_of_your_cluster"
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+5. Then run the following commands, if it throws an error then the connection string may be wrong.
+```
+// run migrations
+php artisan migrate
+// run seeders
+php artisan db:seed
+```
+If this is successfully run, test user will be created which you can refer in `database\seeders\UsersTableSeeder.php` file, all the passwords are `password`. You can login with these users.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. After all these are done, you can start the servers for backend and frontend.<br>
+For backend:
+```
+php artisan serve
+```
+For frontend:
+```
+npm run dev
+```
+The frontend will be accessable from this url most likely, `http://localhost:8000/login`, the port may be different.
